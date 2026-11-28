@@ -8,6 +8,14 @@
     {"slug":"cz-gate","group":"physics","title":"CZ 门：把相位变成可读信号","description":"受控相位、纠缠、基变换与目标态保真度。","tags":["量子比特","干涉","Bell 态"]},
     {"slug":"moving-lattice","group":"hardware","title":"移动光晶格：用光搬运冷原子","description":"AOM 频移如何控制势阱运动，如何用相机寻找零漂移点。","tags":["AOM","光偶极势","光学传送带"]},
     {"slug":"state-readout","group":"hardware","title":"两次成像：区分逻辑态与原子未检出","description":"时钟跃迁、态选择性清除与双原子完整性判据。","tags":["时钟跃迁","荧光","原子损失"]},
-    {"slug":"analysis","group":"software","title":"实验数据：从像素和标签到统计量","description":"ROI 峰值、斜率过零、后选择的分母与校准对照。","tags":["图像分析","后选择","基线校准"]}
+    {"slug":"analysis","group":"software","title":"实验数据：从像素和标签到统计量","description":"ROI 峰值、斜率过零、后选择的分母与校准对照。","tags":["图像分析","后选择","基线校准"]},
+    {"slug":"aod-dds-chirp","group":"hardware","title":"DDS 扫频：用 AOD 移动一只光镊","description":"从跨轮点频标定到单轮硬件扫频，解释一阶偏转、声孔径瞬态与输运验证。","tags":["DDS","AOD","光镊输运"]},
+    {"slug":"gaussian-beam-collimation","group":"hardware","title":"高斯光束准直：从束腰到物镜入瞳","description":"用多平面测量判断束径、波前和扩束后的入瞳匹配。","tags":["高斯光束","瑞利长度","光纤准直","扩束"]},
+    {"slug":"xzzx-cluster-stabilizer","group":"physics","title":"四比特线性簇态：从 CZ 到 XZZX 读出","description":"从 CZ 共轭推导四体稳定子，用逐轮宇称估计关联并处理缺失读出。","tags":["簇态","稳定子","宇称读出"]},
+    {"slug":"yb-mot-odt-loading","group":"hardware","title":"中性镱：从磁光阱装载光学偶极阱","description":"从宽线捕获、窄线冷却到偶极俘获，用同延时荧光对照验证装载，区分 TOF 测温。","tags":["中性镱","MOT","光学偶极阱","TOF"]},
+    {"slug":"odt-lattice-handoff","group":"hardware","title":"从静态偶极阱装载移动光晶格","description":"从零速装载、加速、制动到终端接收，区分包络与格点、局部绝热与热云俘获。","tags":["光学偶极阱","移动光晶格","绝热装载"]},
+    {"slug":"mot-loading-kinetics","group":"hardware","title":"磁光阱的装载动力学：从捕获通量到寿命","description":"用装载和去源衰减曲线分开估算捕获通量、一体与二体损失。","tags":["MOT","捕获通量","寿命测量"]},
+    {"slug":"adiabatic-rapid-passage","group":"physics","title":"绝热快速跃迁：扫过共振，让两能级布居翻转","description":"用避免交叉和布洛赫矢量解释频率扫描如何抵抗耦合与失谐波动。","tags":["两能级系统","拉曼跃迁","绝热跟随"]},
+    {"slug":"bloch-phase-control","group":"physics","title":"布洛赫球上的旋转轴：用相位实现 Y 门","description":"从拉曼拍频的相位出发，用拉比和 Ramsey 序列校准脉冲面积与旋转轴。","tags":["Pauli Y","拉曼驱动","Ramsey"]}
   ]
 }
