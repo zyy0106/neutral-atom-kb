@@ -1,0 +1,13 @@
+{
+  "groups": [
+    {"id":"physics","name":"基础物理","number":"01","summary":"从光场与量子振幅理解机制。"},
+    {"id":"hardware","name":"实验硬件","number":"02","summary":"从受控的光场到原子输运与读出。"},
+    {"id":"software","name":"软件与数据","number":"03","summary":"从相机或读出记录提取可检验的结论。"}
+  ],
+  "articles": [
+    {"slug":"cz-gate","group":"physics","title":"CZ 门：把相位变成可读信号","description":"受控相位、纠缠、基变换与目标态保真度。","tags":["量子比特","干涉","Bell 态"]},
+    {"slug":"moving-lattice","group":"hardware","title":"移动光晶格：用光搬运冷原子","description":"AOM 频移如何控制势阱运动，如何用相机寻找零漂移点。","tags":["AOM","光偶极势","光学传送带"]},
+    {"slug":"state-readout","group":"hardware","title":"两次成像：区分逻辑态与原子未检出","description":"时钟跃迁、态选择性清除与双原子完整性判据。","tags":["时钟跃迁","荧光","原子损失"]},
+    {"slug":"analysis","group":"software","title":"实验数据：从像素和标签到统计量","description":"ROI 峰值、斜率过零、后选择的分母与校准对照。","tags":["图像分析","后选择","基线校准"]}
+  ]
+}

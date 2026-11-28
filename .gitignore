@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.qa/
+private/
+*.zip
+__pycache__/

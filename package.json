@@ -1,0 +1,22 @@
+{
+  "name": "neutral-atom-kb",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node tools/check.mjs",
+    "build": "node tools/build.mjs",
+    "preview": "node tools/serve.mjs"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "katex": "0.19.1",
+    "markdown-it": "15.0.3",
+    "markdown-it-texmath": "1.0.0"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}
