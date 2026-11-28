@@ -28,18 +28,22 @@ try {
       await page.evaluate(()=>document.fonts.ready);
       const detail=await page.evaluate(()=>{
         const prose=document.querySelector('.prose')?.cloneNode(true);
-        prose?.querySelectorAll('.katex').forEach(n=>n.remove());
+        const nav=document.querySelector('.article-grid aside nav');
+        const toc=nav?.cloneNode(true);
+        for(const root of [prose,toc]) root?.querySelectorAll('.katex').forEach(n=>n.remove());
+        const tocMathMismatch=[...(nav?.querySelectorAll('a[href^="#"]')??[])].some(a=>
+          a.querySelectorAll('.katex').length!==document.getElementById(a.hash.slice(1))?.querySelectorAll('.katex').length);
         const load=[...document.images].filter(i=>!i.complete||i.naturalWidth<1||!i.alt).map(i=>i.src);
         return {errors:document.querySelectorAll('.katex-error').length,
-          math:document.querySelectorAll('.prose .katex').length,
-          raw:prose?.textContent.includes('$')??false, load,
+          math:document.querySelectorAll('.prose .katex, .article-grid aside nav .katex').length,
+          raw:[prose,toc].some(node=>node?.textContent.includes('$')), tocMathMismatch, load,
           wide:document.documentElement.scrollWidth>innerWidth+1,
           links:[...document.querySelectorAll('a[href]')].map(a=>a.href),
           ids:[...document.querySelectorAll('[id]')].map(e=>e.id),
           localFont:[...document.fonts].some(f=>f.family.startsWith('KaTeX')&&f.status==='loaded')};
       });
       assert.deepEqual(detail.load,[],`PNG loading: ${url}`);
-      assert.ok(!detail.wide&&!detail.raw&&!detail.errors,`Layout or math error: ${url} @${viewport.width}`);
+      assert.ok(!detail.wide&&!detail.raw&&!detail.errors&&!detail.tocMathMismatch,`Layout or math error: ${url} @${viewport.width}`);
       if(path!=='index.html') assert.ok(detail.math>0&&detail.localFont,`Rendered math/font missing: ${url}`);
       for(const href of detail.links){
         const target=new URL(href);

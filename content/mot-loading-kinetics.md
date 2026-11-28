@@ -75,8 +75,8 @@ $$
 
 ## 原始研究
 
-1. M. Haw 等，*Magneto-optical trap loading rate dependence on trap depth and vapor density*，J. Opt. Soc. Am. B **29**, 475–483 (2012)，DOI `10.1364/JOSAB.29.000475`。铷蒸气气室中改变蒸气密度并用独立的阱深测量检验装载标度。
-2. V. Dugrain, P. Rosenbusch, J. Reichel，*Alkali vapor pressure modulation on the 100 ms scale in a single-cell vacuum system for cold atom experiments*，Rev. Sci. Instrum. **85**, 083112 (2014)，DOI `10.1063/1.4892996`。测量单室铷源的蒸气压瞬态，说明源驱动与实际气室条件之间需要做时间标定。
-3. X. Li, Y. Wang, L. Yu, B. Song，*Two-color magneto-optical trapping of ytterbium atoms*，Phys. Rev. Applied **24**, 044039 (2025)，DOI `10.1103/541j-2sj9`。塞曼减速供束；图 5 分别测量装载与切断通量后的保持曲线，并比较一体与含二体损失的拟合。
-4. X. Wang 等，*Two-color ytterbium magneto-optical trap in a compact dual-chamber setup*，Phys. Rev. Applied **23**, 014004 (2025)，DOI `10.1103/PhysRevApplied.23.014004`。双室镱系统中，2D-MOT 经差分抽气段向 3D-MOT 供束。
-5. Y.-X. Lu 等，*High-flux cold $^6\mathrm{Li}$ and $^{87}\mathrm{Rb}$ atoms from compact two-dimensional magneto-optical traps*，Phys. Rev. A **113**, 053309 (2026)，DOI `10.1103/g448-4p5n`。比较紧凑 2D-MOT 源及锂束短程塞曼减速对接收阱装载的作用。
+1. M. Haw 等，*Magneto-optical trap loading rate dependence on trap depth and vapor density*，J. Opt. Soc. Am. B **29**, 475–483 (2012)，[DOI](https://doi.org/10.1364/JOSAB.29.000475)。铷蒸气气室中改变蒸气密度并用独立的阱深测量检验装载标度。
+2. V. Dugrain, P. Rosenbusch, J. Reichel，*Alkali vapor pressure modulation on the 100 ms scale in a single-cell vacuum system for cold atom experiments*，Rev. Sci. Instrum. **85**, 083112 (2014)，[DOI](https://doi.org/10.1063/1.4892996)。测量单室铷源的蒸气压瞬态，说明源驱动与实际气室条件之间需要做时间标定。
+3. X. Li, Y. Wang, L. Yu, B. Song，*Two-color magneto-optical trapping of ytterbium atoms*，Phys. Rev. Applied **24**, 044039 (2025)，[DOI](https://doi.org/10.1103/541j-2sj9)。塞曼减速供束；图 5 分别测量装载与切断通量后的保持曲线，并比较一体与含二体损失的拟合。
+4. X. Wang 等，*Two-color ytterbium magneto-optical trap in a compact dual-chamber setup*，Phys. Rev. Applied **23**, 014004 (2025)，[DOI](https://doi.org/10.1103/PhysRevApplied.23.014004)。双室镱系统中，2D-MOT 经差分抽气段向 3D-MOT 供束。
+5. Y.-X. Lu 等，*High-flux cold $^6\mathrm{Li}$ and $^{87}\mathrm{Rb}$ atoms from compact two-dimensional magneto-optical traps*，Phys. Rev. A **113**, 053309 (2026)，[DOI](https://doi.org/10.1103/g448-4p5n)。比较紧凑 2D-MOT 源及锂束短程塞曼减速对接收阱装载的作用。

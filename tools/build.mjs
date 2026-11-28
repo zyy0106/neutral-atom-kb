@@ -42,6 +42,7 @@ for (const a of articles) {
     try { const markup=katex.renderToString(tex,{displayMode,strict:'error',throwOnError:true,trust:false,output:'htmlAndMathml'}); formulas.push(tex); return markup; }
     catch (e) { errors.push(`${e.message} [${tex}]`); return ''; }
   };
+  const inlineMath=new Set(texmath.rules.dollars.inline.map(rule=>rule.name));
   for (const rule of texmath.rules.dollars.inline) md.renderer.rules[rule.name]=(ts,i)=>renderMath(ts[i].content,Boolean(rule.displayMode));
   for (const rule of texmath.rules.dollars.block) md.renderer.rules[rule.name]=(ts,i)=>renderMath(ts[i].content,true);
   const renderImage=md.renderer.rules.image;
@@ -54,7 +55,10 @@ for (const a of articles) {
   if (tokens.some(t=>t.type==='heading_open' && t.tag==='h1')) throw new Error(`Duplicate H1: ${a.slug}`);
   for (const [i,t] of tokens.entries()) {
     if(t.type==='heading_open'&&t.tag==='h2') {
-      const label=tokens[i+1].content;
+      // Flatten heading links/styles so the TOC contains no nested interactive anchors.
+      const label=(tokens[i+1].children??[]).map(c=>inlineMath.has(c.type)
+        ? renderMath(c.content,false)
+        : h(c.type==='softbreak'||c.type==='hardbreak'?' ':c.content)).join('');
       const id=`section-${toc.length+1}`;
       t.attrSet('id',id); toc.push({label,id});
     }
@@ -71,14 +75,14 @@ for (const a of articles) {
   mathTotal+=formulas.length;
   const g=groups.find(g=>g.id===a.group);
   const related=articles.filter(b=>b.slug!==a.slug).map(b=>`<a href="${b.slug}.html">${h(b.title)}</a>`).join('');
-  const body=`<main id="main" class="article-wrap"><div class="crumb"><a href="index.html">知识库</a><span aria-hidden="true">/</span><a href="index.html#${g.id}">${h(g.name)}</a></div><div class="article-grid"><article><h1>${h(a.title)}</h1><div class="tags">${a.tags.map(renderTag).join('')}</div><div class="prose">${articleText}</div><section class="related" aria-label="相关条目"><h2>继续阅读</h2>${related}</section></article><aside><nav aria-label="本页目录"><strong>本页目录</strong>${toc.map(x=>`<a href="#${x.id}">${h(x.label)}</a>`).join('')}</nav></aside></div></main>`;
+  const body=`<main id="main" class="article-wrap"><div class="crumb"><a href="index.html">知识库</a><span aria-hidden="true">/</span><a href="index.html#${g.id}">${h(g.name)}</a></div><div class="article-grid"><article><h1>${h(a.title)}</h1><div class="tags">${a.tags.map(renderTag).join('')}</div><div class="prose">${articleText}</div><section class="related" aria-label="相关条目"><h2>继续阅读</h2>${related}</section></article><aside><nav aria-label="本页目录"><strong>本页目录</strong>${toc.map(x=>`<a href="#${x.id}">${x.label}</a>`).join('')}</nav></aside></div></main>`;
   await writeFile(join(out,`${a.slug}.html`),page({title:`${a.title} · ${name}`,description:a.description,active:g.id,body}));
   console.log(`${a.slug}: ${formulas.length} LaTeX expressions`);
 }
 
 for (const src of usedImages) { await mkdir(dirname(join(out,src)),{recursive:true}); await copyFile(join(root,'assets',src),join(out,src)); }
 const sections=groups.map(g=>`<section class="cluster" id="${g.id}"><div class="cluster-head"><span class="section-num">${g.number}</span><div><h2>${h(g.name)}</h2><p>${h(g.summary)}</p></div></div><div class="cards">${articles.filter(a=>a.group===g.id).map(a=>`<a class="card" href="${a.slug}.html"><h3>${h(a.title)}<span aria-hidden="true">↗</span></h3><p>${h(a.description)}</p><div class="tags">${a.tags.map(renderTag).join('')}</div></a>`).join('')}</div></section>`).join('');
-const home=`<main id="main"><section class="hero"><div class="hero-inner"><div><p class="kicker">NEUTRAL ATOMS / FIELD NOTES</p><h1>冷原子与<br>量子计算知识库</h1><p class="hero-text">从光如何推动原子，到相机如何读出量子态。沿着物理原理、实验硬件和数据分析三条线，理解每个观测量是怎样得来的。</p><div class="hero-links">${sectionLinks('',true)}</div></div><img class="hero-img" src="figures/lattice-principle.png" alt="两束光形成的周期势阱随时间平移" width="1080" height="756"></div></section><div class="home-content">${sections}<section class="reading"><h2>建议从这里开始</h2><p>实验方向：<a href="moving-lattice.html">移动光晶格</a> → <a href="state-readout.html">态选择性读出</a> → <a href="analysis.html">数据分析</a>。量子信息方向：先读 <a href="cz-gate.html">CZ 门与相位读出</a>。</p></section></div></main>`;
+const home=`<main id="main"><section class="hero"><div class="hero-inner"><div><p class="kicker">NEUTRAL ATOMS / FIELD NOTES</p><h1>冷原子与<br>量子计算知识库</h1><p class="hero-text">从光如何推动原子，到相机如何读出量子态。沿着物理原理、实验硬件和数据分析三条线，理解每个观测量是怎样得来的。</p><div class="hero-links">${sectionLinks('',true)}</div></div><img class="hero-img" src="figures/lattice-principle.png" alt="两束光形成的周期势阱随时间平移" width="1080" height="756"></div></section><div class="home-content">${sections}<section class="reading"><h2>建议从这里开始</h2><p>冷原子制备：<a href="mot-loading-kinetics.html">磁光阱装载动力学</a> → <a href="yb-mot-odt-loading.html">转入偶极阱</a> → <a href="odt-lattice-handoff.html">接入移动光晶格</a>。</p><p>量子操控：<a href="bloch-phase-control.html">单比特相位控制</a> → <a href="cz-gate.html">CZ 门</a> → <a href="xzzx-cluster-stabilizer.html">簇态读出</a> → <a href="cluster-measurement-compute.html">测量计算</a>。</p><p>实验读出：<a href="state-readout.html">态选择性成像</a> → <a href="analysis.html">从像素和标签到统计量</a>。</p></section></div></main>`;
 await writeFile(join(out,'index.html'),page({title:name,description:'冷原子实验与中性原子量子计算的中文图文知识库。',body:home,home:true}));
 await writeFile(join(out,'404.html'),page({title:`页面未找到 · ${name}`,description:'页面未找到',body:'<main id="main" class="home-content"><h1>页面未找到</h1><p><a href="index.html">返回知识库首页</a></p></main>'}));
 console.log(`Built ${articles.length} articles, ${mathTotal} LaTeX expressions and ${usedImages.size} PNG files.`);
