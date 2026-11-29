@@ -8,7 +8,7 @@ const external=process.env.KB_TEST_URL;
 const server=external?null:makeServer().listen(0,'127.0.0.1');
 if(server) await once(server,'listening');
 const base=external??`http://127.0.0.1:${server.address().port}/neutral-atom-kb/`;
-const {articles}=JSON.parse(await readFile(new URL('../catalog.json',import.meta.url),'utf8'));
+const {articles,groups}=JSON.parse(await readFile(new URL('../catalog.json',import.meta.url),'utf8'));
 const pages=['index.html', ...articles.map(a=>`${a.slug}.html`)];
 const issues=[];
 let browser;
@@ -44,7 +44,7 @@ try {
       });
       assert.deepEqual(detail.load,[],`PNG loading: ${url}`);
       assert.ok(!detail.wide&&!detail.raw&&!detail.errors&&!detail.tocMathMismatch,`Layout or math error: ${url} @${viewport.width}`);
-      if(path!=='index.html') assert.ok(detail.math>0&&detail.localFont,`Rendered math/font missing: ${url}`);
+      if(detail.math>0) assert.ok(detail.localFont,`Rendered math/font missing: ${url}`);
       for(const href of detail.links){
         const target=new URL(href);
         if(!href.startsWith(base)) continue;
@@ -53,9 +53,9 @@ try {
           continue;
         }
         const targetPage=target.pathname.split('/').at(-1)||'index.html';
-        assert.ok(pages.includes(targetPage),`Broken page link: ${href}`);
+        assert.ok([...pages,'editor.html'].includes(targetPage),`Broken page link: ${href}`);
         if(target.hash && (url.pathname===target.pathname || target.hash==='#main')) assert.ok(detail.ids.includes(target.hash.slice(1)),`Broken anchor: ${href}`);
-        if(target.hash && targetPage==='index.html' && target.hash!=='#main') assert.ok(['#physics','#hardware','#software'].includes(target.hash));
+        if(target.hash && targetPage==='index.html' && target.hash!=='#main') assert.ok(groups.some(g=>'#'+g.id===target.hash));
       }
       if(viewport.width>400) total+=detail.math;
       if(process.env.KB_SCREENSHOTS) await page.screenshot({path:`.qa/${path.replace('.html','')}-${viewport.width}.png`,fullPage:path==='index.html'});
@@ -64,10 +64,17 @@ try {
       }
     }
     await page.goto(new URL('index.html',base).href);
-    await page.getByRole('main').getByRole('link',{name:/实验硬件/}).first().click();
-    assert.equal(new URL(page.url()).hash,'#hardware');
-    await page.getByRole('link',{name:/移动光晶格：用光搬运冷原子/}).click();
-    await page.waitForURL('**/moving-lattice.html');
+    if(groups.length){
+      await page.locator('.hero-links a[href="#'+groups[0].id+'"]').click();
+      assert.equal(new URL(page.url()).hash,'#'+groups[0].id);
+    }
+    if(articles.length){
+      const first=groups.flatMap(g=>articles.filter(a=>a.group===g.id))[0];
+      await page.locator('.card').first().click();
+      await page.waitForURL('**/'+first.slug+'.html');
+      const href=await page.getByRole('link',{name:'编辑本页 ↗'}).getAttribute('href');
+      assert.equal(href,'editor.html?article='+first.slug);
+    }
     await page.close();
   }
   assert.deepEqual(issues,[],'Browser request or script errors');

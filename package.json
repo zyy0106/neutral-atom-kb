@@ -2,9 +2,10 @@
   "name": "neutral-atom-kb",
   "version": "1.0.0",
   "scripts": {
-    "test": "node tools/check.mjs",
+    "test": "node tools/check.mjs && node tools/check-editor.mjs",
     "build": "node tools/build.mjs",
-    "preview": "node tools/serve.mjs"
+    "preview": "node tools/serve.mjs",
+    "test:editor": "node tools/check-editor.mjs"
   },
   "type": "commonjs",
   "dependencies": {
