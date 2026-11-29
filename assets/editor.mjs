@@ -87,7 +87,7 @@ async function publish(){
   const files=changedFiles(base,work);if(!files.length){notice('正文和目录与载入版本一致，不需要发布。');return;}
   if(!connected)throw Error('请先展开“连接 GitHub”，验证发布权限。');
   if(!confirm(`将向公开仓库 ${REPOSITORY} 提交以下 ${files.length} 个文件：\n\n${files.map(f=>`${f.content===null?'删除':'新增 / 修改'}  ${f.path}`).join('\n')}\n\n提交后的正文会公开。确认发布？`))return;
-  persist();const revision=await latestRef();
+  persist();notice('正在检查远端版本并提交修改，请保持此页打开…');const revision=await latestRef();
   if(revision!==base.revision)throw Error('GitHub 已有更新。请先导出本地备份，再载入最新版并合并你的修改；本次没有覆盖远端。');
   const commit=await api(`/git/commits/${revision}`);const entries=[];
   for(const f of files){if(f.content===null){entries.push({path:f.path,mode:'100644',type:'blob',sha:null});continue;}const blob=await api('/git/blobs','POST',{content:f.content,encoding:'utf-8'});entries.push({path:f.path,mode:'100644',type:'blob',sha:blob.sha});}

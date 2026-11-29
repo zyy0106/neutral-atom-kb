@@ -12,12 +12,12 @@ export function validateCatalog(catalog) {
   if (!catalog.groups.length) errors.push('至少保留一个板块。');
   const groups=new Set(), slugs=new Set();
   for (const g of catalog.groups) {
-    if (!g || !ID.test(g.id) || reserved.has(g.id) || groups.has(g.id)) errors.push('板块 ID 必须唯一，使用小写英文、数字和连字符，且不能是保留名称。');
+    if (!g || typeof g.id!=='string' || !ID.test(g.id) || reserved.has(g.id) || groups.has(g.id)) errors.push('板块 ID 必须唯一，使用小写英文、数字和连字符，且不能是保留名称。');
     if (g) groups.add(g.id);
     if (!g || typeof g.name!=='string' || !g.name.trim() || typeof g.summary!=='string') errors.push('板块须填写名称，简介须是文本。');
   }
   for (const a of catalog.articles) {
-    if (!a || !ID.test(a.slug) || reserved.has(a.slug) || slugs.has(a.slug)) errors.push('文章链接名必须唯一，使用小写英文、数字和连字符，且不能是保留名称。');
+    if (!a || typeof a.slug!=='string' || !ID.test(a.slug) || reserved.has(a.slug) || slugs.has(a.slug)) errors.push('文章链接名必须唯一，使用小写英文、数字和连字符，且不能是保留名称。');
     if (a) slugs.add(a.slug);
     if (!a || !groups.has(a.group)) errors.push(`文章 ${a?.slug??''} 的所属板块不存在。`);
     if (!a || typeof a.title!=='string' || !a.title.trim() || typeof a.description!=='string' || !Array.isArray(a.tags) || a.tags.some(t=>typeof t!=='string')) errors.push(`文章 ${a?.slug??''} 的标题、摘要或标签格式不完整。`);

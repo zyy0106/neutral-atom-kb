@@ -9,6 +9,7 @@ import {createRenderer,validateWorkspace,validateCatalog,changedFiles,clone} fro
 const render=createRenderer({MarkdownIt,texmath,katex});
 const initial=JSON.parse(await readFile(new URL('../dist/editor-data.json',import.meta.url),'utf8'));
 assert.equal(validateWorkspace(initial,render,initial.assets).length,0);
+assert.ok(validateCatalog({groups:[{name:'缺少 ID',summary:''}],articles:[]}).length>0);
 assert.ok(!JSON.stringify(initial).includes('private/archive'));
 assert.deepEqual(validateCatalog({groups:[],articles:[]}),['至少保留一个板块。']);
 const simple={revision:'a'.repeat(40),catalog:{groups:[{id:'physics',name:'基础物理',summary:'先理解原理。',number:'01'},{id:'hardware',name:'实验硬件',summary:'再动手。',number:'02'}],articles:[{slug:'alpha',group:'physics',title:'示例甲',description:'示例',tags:[]},{slug:'beta',group:'physics',title:'示例乙',description:'示例',tags:[]}]},documents:{alpha:'先说明动机。\n\n## 原理\n\n$E=mc^2$\n',beta:'## 一个纯文本小节\n\n不需要公式也可以保存。\n'}};
