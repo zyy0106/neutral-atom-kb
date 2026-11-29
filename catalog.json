@@ -1,27 +1,27 @@
 {
   "groups": [
-    {"id":"physics","name":"基础物理","number":"01","summary":"从光场与量子振幅理解机制。"},
-    {"id":"hardware","name":"实验硬件","number":"02","summary":"从受控的光场到原子输运与读出。"},
-    {"id":"software","name":"软件与数据","number":"03","summary":"从相机或读出记录提取可检验的结论。"}
+    {"id":"physics","name":"基础物理","number":"01","summary":"想知道实验为什么有效，可以先看光怎样作用于原子，以及量子振幅如何决定测量结果。"},
+    {"id":"hardware","name":"实验硬件","number":"02","summary":"理解相互作用后，再看怎样用真实的光路和时序俘获、搬运和读出原子。"},
+    {"id":"software","name":"软件与数据","number":"03","summary":"拿到相机图像或测量记录后，最后一步是把它们变成可核对的观测量。"}
   ],
   "articles": [
-    {"slug":"cz-gate","group":"physics","title":"CZ 门：把相位变成可读信号","description":"受控相位、纠缠、基变换与目标态保真度。","tags":["量子比特","干涉","Bell 态"]},
-    {"slug":"moving-lattice","group":"hardware","title":"移动光晶格：用光搬运冷原子","description":"AOM 频移如何控制势阱运动，如何用相机寻找零漂移点。","tags":["AOM","光偶极势","光学传送带"]},
-    {"slug":"state-readout","group":"hardware","title":"两次成像：区分逻辑态与原子未检出","description":"时钟跃迁、态选择性清除与双原子完整性判据。","tags":["时钟跃迁","荧光","原子损失"]},
-    {"slug":"analysis","group":"software","title":"实验数据：从像素和标签到统计量","description":"ROI 峰值、斜率过零、后选择的分母与校准对照。","tags":["图像分析","后选择","基线校准"]},
-    {"slug":"aod-dds-chirp","group":"hardware","title":"DDS 扫频：用 AOD 移动一只光镊","description":"从跨轮点频标定到单轮硬件扫频，解释一阶偏转、声孔径瞬态与输运验证。","tags":["DDS","AOD","光镊输运"]},
-    {"slug":"gaussian-beam-collimation","group":"hardware","title":"高斯光束准直：从束腰到物镜入瞳","description":"用多平面测量判断束径、波前和扩束后的入瞳匹配。","tags":["高斯光束","瑞利长度","光纤准直","扩束"]},
-    {"slug":"xzzx-cluster-stabilizer","group":"physics","title":"四比特线性簇态：从 CZ 到 XZZX 读出","description":"从 CZ 共轭推导四体稳定子，用逐轮宇称估计关联并处理缺失读出。","tags":["簇态","稳定子","宇称读出"]},
-    {"slug":"yb-mot-odt-loading","group":"hardware","title":"中性镱：从磁光阱装载光学偶极阱","description":"从宽线捕获、窄线冷却到偶极俘获，用同延时荧光对照验证装载，区分 TOF 测温。","tags":["中性镱","MOT","光学偶极阱","TOF"]},
-    {"slug":"odt-lattice-handoff","group":"hardware","title":"从静态偶极阱装载移动光晶格","description":"从零速装载、加速、制动到终端接收，区分包络与格点、局部绝热与热云俘获。","tags":["光学偶极阱","移动光晶格","绝热装载"]},
-    {"slug":"mot-loading-kinetics","group":"hardware","title":"磁光阱的装载动力学：从捕获通量到寿命","description":"用装载和去源衰减曲线分开估算捕获通量、一体与二体损失。","tags":["MOT","捕获通量","寿命测量"]},
-    {"slug":"adiabatic-rapid-passage","group":"physics","title":"绝热快速跃迁：扫过共振，让两能级布居翻转","description":"用避免交叉和布洛赫矢量解释频率扫描如何抵抗耦合与失谐波动。","tags":["两能级系统","拉曼跃迁","绝热跟随"]},
-    {"slug":"bloch-phase-control","group":"physics","title":"布洛赫球上的旋转轴：用相位实现 Y 门","description":"从拉曼拍频的相位出发，用拉比和 Ramsey 序列校准脉冲面积与旋转轴。","tags":["Pauli Y","拉曼驱动","Ramsey"]},
-    {"slug":"cluster-measurement-compute","group":"software","title":"簇态链上的测量计算：从一次传态到自适应单比特门","description":"推导一步传态与两步门序列，追踪 Pauli 副产物与测量前馈。","tags":["MBQC","簇态","量子传态","经典前馈"]},
-    {"slug":"partial-trace-entanglement","group":"physics","title":"从克罗内克积到偏迹：单比特为何看不出两体纠缠","description":"比较具有相同单体统计的 Bell 态与经典混合，用联合测量重建密度矩阵。","tags":["偏迹","密度矩阵","纠缠熵","双比特层析"]},
-    {"slug":"trapped-bec-threshold","group":"physics","title":"三维谐振阱中的 BEC：怎样预测阈值并验证凝聚","description":"从磁光收集、偶极俘获到激发态饱和，用飞行时间图像检验凝聚阈值。","tags":["玻色–爱因斯坦凝聚","相空间密度","飞行时间"]},
-    {"slug":"ghz-mermin-readout","group":"physics","title":"GHZ 宇称读出：从 X/Y 基到 Mermin 不等式","description":"从三站宇称推导定域界，区分延迟公布与事后决定输出。","tags":["GHZ 态","Bell 检验","宇称读出"]},
-    {"slug":"radiative-lifetime-linewidth","group":"physics","title":"自发辐射寿命和自然线宽","description":"从经典偶极辐射到 Einstein A，用时间分辨荧光测激发布居的衰减。","tags":["自发辐射","Einstein A","自然线宽"]},
-    {"slug":"molecular-dipolar-exchange","group":"hardware","title":"两只分子如何交换一份转动激发","description":"用两只光镊里的极性分子理解偶极交换、布居振荡与纠缠读出。","tags":["极性分子","分子光镊","偶极交换"]}
+    {"slug":"cz-gate","group":"physics","title":"CZ 门：把相位变成可读信号","description":"CZ 只改相位，为什么还能从读出中看到它？换一个测量基，振幅的相加相消就会改变结果。","tags":["量子比特","干涉","Bell 态"]},
+    {"slug":"moving-lattice","group":"hardware","title":"移动光晶格：用光搬运冷原子","description":"想让原子沿着光走，先用两束光的频差移动势阱，再用图像把零漂移点找出来。","tags":["AOM","光偶极势","光学传送带"]},
+    {"slug":"state-readout","group":"hardware","title":"两次成像：区分逻辑态与原子未检出","description":"一帧里的暗点有两种解释。顺次把两个逻辑态变成可拍到的信号，就能判断哪些点位仍有原子。","tags":["时钟跃迁","荧光","原子损失"]},
+    {"slug":"analysis","group":"software","title":"实验数据：从像素和标签到统计量","description":"有了实验图像，还差哪一步才能报告零漂移点或原子损失？关键是选对观测量和统计分母。","tags":["图像分析","后选择","基线校准"]},
+    {"slug":"aod-dds-chirp","group":"hardware","title":"DDS 扫频：用 AOD 移动一只光镊","description":"点频标定只告诉你焦点在哪；要把光镊里的原子搬过去，还要让硬件在同一轮走完整条轨迹。","tags":["DDS","AOD","光镊输运"]},
+    {"slug":"gaussian-beam-collimation","group":"hardware","title":"高斯光束准直：从束腰到物镜入瞳","description":"墙上的光斑最小，不一定满足实际准直要求；沿光轴多测几处，才能把束径和波前分别验收。","tags":["高斯光束","瑞利长度","光纤准直","扩束"]},
+    {"slug":"xzzx-cluster-stabilizer","group":"physics","title":"四比特线性簇态：从 CZ 到 XZZX 读出","description":"沿链做完 CZ 后，怎样在一次设置中读出四体关联？先在两端变基，再对同轮的四个结果取宇称。","tags":["簇态","稳定子","宇称读出"]},
+    {"slug":"yb-mot-odt-loading","group":"hardware","title":"中性镱：从磁光阱装载光学偶极阱","description":"把镱冷却后，还要让原子既靠近焦点又足够慢；用同延时的有阱、无阱对照来确认装载。","tags":["中性镱","MOT","光学偶极阱","TOF"]},
+    {"slug":"odt-lattice-handoff","group":"hardware","title":"从静态偶极阱装载移动光晶格","description":"为什么传送带要先停稳再接原子？从静止装载、加速到停靠，逐段检查原子留在了哪里。","tags":["光学偶极阱","移动光晶格","绝热装载"]},
+    {"slug":"mot-loading-kinetics","group":"hardware","title":"磁光阱的装载动力学：从捕获通量到寿命","description":"磁光阱装得少，是来得少还是跑得快？把装载曲线与去源后的衰减曲线放在一起看。","tags":["MOT","捕获通量","寿命测量"]},
+    {"slug":"adiabatic-rapid-passage","group":"physics","title":"绝热快速跃迁：扫过共振，让两能级布居翻转","description":"当同一个脉冲翻不动整团原子，可以改为扫过共振，让原子沿同一条能量支完成布居翻转。","tags":["两能级系统","拉曼跃迁","绝热跟随"]},
+    {"slug":"bloch-phase-control","group":"physics","title":"布洛赫球上的旋转轴：用相位实现 Y 门","description":"知道脉冲要转多大之后，还要确定绕哪条轴转；用 Ramsey 干涉把参考相位找出来。","tags":["Pauli Y","拉曼驱动","Ramsey"]},
+    {"slug":"cluster-measurement-compute","group":"software","title":"簇态链上的测量计算：从一次传态到自适应单比特门","description":"测量把量子态送到下一站，也会留下随机副产物；用前一次读数调整下一次测量，就能得到指定的门。","tags":["MBQC","簇态","量子传态","经典前馈"]},
+    {"slug":"partial-trace-entanglement","group":"physics","title":"从克罗内克积到偏迹：单比特为何看不出两体纠缠","description":"Bell 态和经典混合的单点读数可以相同；先用偏迹看哪些信息被消掉，再用联合测量找回差别。","tags":["偏迹","密度矩阵","纠缠熵","双比特层析"]},
+    {"slug":"trapped-bec-threshold","group":"physics","title":"三维谐振阱中的 BEC：怎样预测阈值并验证凝聚","description":"降温到什么程度会出现凝聚？先数激发态还能容纳多少原子，再用飞行图像检验基态是否开始宏观占据。","tags":["玻色–爱因斯坦凝聚","相空间密度","飞行时间"]},
+    {"slug":"ghz-mermin-readout","group":"physics","title":"GHZ 宇称读出：从 X/Y 基到 Mermin 不等式","description":"单站结果随机，三站的乘积却随基变号；比较四组宇称，就能检验定域响应是否解释得了这些读数。","tags":["GHZ 态","Bell 检验","宇称读出"]},
+    {"slug":"radiative-lifetime-linewidth","group":"physics","title":"自发辐射寿命和自然线宽","description":"原子内部激发态衰减得越快，谱线为什么越宽？从到达光子的时间分布追到自然线宽。","tags":["自发辐射","Einstein A","自然线宽"]},
+    {"slug":"molecular-dipolar-exchange","group":"hardware","title":"两只分子如何交换一份转动激发","description":"隔着一段距离，两只分子怎样交接一份转动激发？先由偶极作用算交换速率，再看布居振荡和联合读出。","tags":["极性分子","分子光镊","偶极交换"]}
   ]
 }
