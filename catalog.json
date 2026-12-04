@@ -22,6 +22,7 @@
     {"slug":"trapped-bec-threshold","group":"physics","title":"三维谐振阱中的 BEC：怎样预测阈值并验证凝聚","description":"降温到什么程度会出现凝聚？先数激发态还能容纳多少原子，再用飞行图像检验基态是否开始宏观占据。","tags":["玻色–爱因斯坦凝聚","相空间密度","飞行时间"]},
     {"slug":"ghz-mermin-readout","group":"physics","title":"GHZ 宇称读出：从 X/Y 基到 Mermin 不等式","description":"单站结果随机，三站的乘积却随基变号；比较四组宇称，就能检验定域响应是否解释得了这些读数。","tags":["GHZ 态","Bell 检验","宇称读出"]},
     {"slug":"radiative-lifetime-linewidth","group":"physics","title":"自发辐射寿命和自然线宽","description":"原子内部激发态衰减得越快，谱线为什么越宽？从到达光子的时间分布追到自然线宽。","tags":["自发辐射","Einstein A","自然线宽"]},
-    {"slug":"molecular-dipolar-exchange","group":"hardware","title":"两只分子如何交换一份转动激发","description":"隔着一段距离，两只分子怎样交接一份转动激发？先由偶极作用算交换速率，再看布居振荡和联合读出。","tags":["极性分子","分子光镊","偶极交换"]}
+    {"slug":"molecular-dipolar-exchange","group":"hardware","title":"两只分子如何交换一份转动激发","description":"隔着一段距离，两只分子怎样交接一份转动激发？先由偶极作用算交换速率，再看布居振荡和联合读出。","tags":["极性分子","分子光镊","偶极交换"]},
+    {"slug":"dj-simon-comparison","group":"physics","title":"Deutsch–Jozsa 与 Simon：输出分布和隐藏配对","description":"同样用量子查询和干涉，一个判断输出分布，一个寻找输入配对的异或周期；比较每次读出的信息和经典查询成本。","tags":["量子查询","Deutsch–Jozsa","Simon 算法","干涉"]}
   ]
 }
