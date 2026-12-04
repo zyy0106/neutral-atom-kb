@@ -64,6 +64,8 @@ $$
 
 DJ 的指数差异是与**确定性、精确**经典方法比较得到的；固定错误概率下经典随机抽样同样只需常数次。Simon 的标准采样电路可一直运行直到取得足够独立方程，因而输出时零错误，但没有固定的最坏查询上限；另有精确量子多项式时间方案，不应与直接重复采样混同。[2,3]
 
+想从经典查询、相干 Oracle 和 Deutsch 电路逐步推到这两个算法，可读[从经典查询到量子 Oracle：Deutsch、DJ、BV 与 Simon](quantum-query-oracles.html)。
+
 ## 6. 原始文献
 
 1. D. Deutsch、R. Jozsa，*Rapid Solution of Problems by Quantum Computation*，Proceedings of the Royal Society A **439**, 553–558（1992），[DOI](https://doi.org/10.1098/rspa.1992.0167)。提出常数与平衡函数的量子判别问题。
